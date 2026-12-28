@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="520">
+  <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="640">
 </p>
 
 <p align="center">
@@ -19,9 +19,8 @@
   <b>where-client</b> <i>Client for where-server / where-socket</i>
 </p>
 
-where-client is the JavaScript client for where-server (REST API) and where-socket (WebSocket).
-It builds the where URL and condition query from plain objects, sends an API key or access token,
-and turns error responses into exceptions. It runs in Node.js and in the browser.
+where-client is the JavaScript (TypeScript) client for where-server and where-socket.
+It runs in Node.js and in the browser.
 
 ## Installation
 ```
@@ -48,7 +47,7 @@ const rows = await client.get('member', {
 await client.get('member', 'w/id>,10/l/offset,20:limit,20');
 
 await client.post('member', { name: 'Yamada' });
-await client.put('member', { name: 'Suzuki' }, { where: { id: 1 } });
+await client.put('member', { name: 'Takao' }, { where: { id: 1 } });
 await client.delete('member', { where: { id: 1 } });
 ```
 

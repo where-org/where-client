@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="520">
+  <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="640">
 </p>
 
 <p align="center">
@@ -19,9 +19,8 @@
   <b>where-client</b> <i>Client for where-server / where-socket</i>
 </p>
 
-where-client は、where-server（REST API）と where-socket（WebSocket）の JavaScript クライアントです。
-オブジェクトから where の URL と条件クエリを組み立て、API キーやアクセストークンを送り、
-エラーの応答を例外にします。Node.js でもブラウザでも動きます。
+where-client は、where-serverとwhere-socketのJavaScript（TypeScript）クライアントです。
+Node.js、ブラウザで動作します。
 
 ## インストール
 ```
@@ -48,7 +47,7 @@ const rows = await client.get('member', {
 await client.get('member', 'w/id>,10/l/offset,20:limit,20');
 
 await client.post('member', { name: 'Yamada' });
-await client.put('member', { name: 'Suzuki' }, { where: { id: 1 } });
+await client.put('member', { name: 'Takao' }, { where: { id: 1 } });
 await client.delete('member', { where: { id: 1 } });
 ```
 
