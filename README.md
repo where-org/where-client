@@ -31,88 +31,105 @@ npm install @where-org/where-client
 
 ### where-server
 ```js
-import { server } from '@where-org/where-client';
+import * as where from '@where-org/where-client';
 
-const client = await server.createClient({
+const wc = await where.server.createClient({
   url: 'http://localhost:5570/where/v2/example',
   apiKey: 'whr_...', // or accessToken
 });
 
 // GET /where/v2/example/member/w/id>,10/l/offset,20:limit,20
-const rows = await client.get('member', {
+const res = await wc.get('member', {
   where: { 'id>': 10 }, limit: { offset: 20, limit: 20 },
 });
 
 // a condition string works as well
-await client.get('member', 'w/id>,10/l/offset,20:limit,20');
+await wc.get('member', 'w/id>,10/l/offset,20:limit,20');
 
-await client.post('member', { name: 'Yamada' });
-await client.put('member', { name: 'Takao' }, { where: { id: 1 } });
-await client.delete('member', { where: { id: 1 } });
+await wc.post('member', { name: 'Yamada' });
+await wc.put('member', { name: 'Takao' }, { where: { id: 1 } });
+await wc.delete('member', { where: { id: 1 } });
 ```
 
 Login with a user and password. The tokens are kept by the client.
 ```js
-const client = await server.createClient({
+import * as where from '@where-org/where-client';
+
+const wc = await where.server.createClient({
   url: 'http://localhost:5570/where/v2/example',
   autoRefresh: true, // refresh the access token on 401 and retry
 });
 
-await client.login('user', 'password');
+const res = await wc.login('user', 'password');
 ```
 
 Files are sent as `multipart/form-data`. Pass `Blob` or `File` objects (`FileList` in a browser).
 ```js
+import * as where from '@where-org/where-client';
 import { openAsBlob } from 'node:fs';
 
-await client.post('photo', { title: 'cat' }, [await openAsBlob('./cat.jpg')]);
+const wc = await where.server.createClient({
+  url: 'http://localhost:5570/where/v2/example',
+});
+
+const res = await wc.post('photo', { title: 'cat' }, [await openAsBlob('./cat.jpg')]);
 ```
 
 ### where-socket
 ```js
-import { socket } from '@where-org/where-client';
+import * as where from '@where-org/where-client';
 
 // ws://{host}/{prefix}/{app}/{group}/{user}
-const client = await socket.createClient({
-  url: 'ws://localhost:5580/where/general', group: 'room1', user: 'alice',
+const ws = await where.socket.createClient({
+  url: 'ws://localhost:5580/where/example', group: 'room1', user: 'Yamada',
 });
 
-client.on('message', (data) => console.log(data));
+ws.on('message', (res) => console.log(res));
 
-await client.send({ message: 'hello' }, { where: { group: 'room1' } });
+await ws.send({ message: 'hello' }, { where: { group: 'room1' } });
 
-client.close();
+ws.close();
 ```
 
 Events between the clients of a group.
 ```js
-const emitter = await socket.createEmitter({ url: 'ws://localhost:5580/where/general/room1/alice' });
+import * as where from '@where-org/where-client';
 
-emitter.on('greet', (name) => console.log(`hello, ${name}`));
-await emitter.emit('greet', 'alice');
+const se = await where.socket.createEmitter({
+  url: 'ws://localhost:5580/where/example/room1/Yamada',
+});
+
+se.on('greet', (name) => console.log(`hello, ${name}`));
+await se.emit('greet', 'Yamada');
 ```
 
 ### Either
 `createClient` returns a where-server client for `http(s)://` and a where-socket client for `ws(s)://`.
 ```js
-import { createClient } from '@where-org/where-client';
+import * as where from '@where-org/where-client';
 
-const client = await createClient({ url: 'http://localhost:5570/where/v2/example' });
+const wc = await where.createClient({
+  url: 'http://localhost:5570/where/v2/example',
+});
 ```
 
 ### Errors
 ```js
-import { ServerException, ServerError, ConnectionException } from '@where-org/where-client';
+import * as where from '@where-org/where-client';
+
+const wc = await where.server.createClient({
+  url: 'http://localhost:5570/where/v2/example',
+});
 
 try {
-  await client.get('member');
+  const res = await wc.get('member');
 } catch (err) {
-  if (err instanceof ServerException) {
+  if (err instanceof where.ServerException) {
     console.log(err.status.code.number); // 400, 401, 403, 404 ...
   }
 }
 ```
 
-- `ServerException`: where-server rejected the request (400, 401, 403, 404, 405 ...)
-- `ServerError`: any other error response from where-server (500 ...)
-- `ConnectionException`: where-server / where-socket could not be reached
+- `where.ServerException`: where-server rejected the request (400, 401, 403, 404, 405 ...)
+- `where.ServerError`: any other error response from where-server (500 ...)
+- `where.ConnectionException`: where-server / where-socket could not be reached
