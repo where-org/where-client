@@ -3,13 +3,12 @@ export * from './lib/types/client.js';
 export {
 
   // Cq
-  ConditionQuery, ConditionObject, ConditionString, Condition, ConditionSelect, CqParse, CqString, 
+  ConditionQuery, ConditionObject, ConditionString, Condition, ConditionSelect, CqParse, CqString,
 
   // Da
-  DataObject, DataArrayBase, DataArray, DaFilter,
+  DataObject, DataArrayBase, DataArray,
 
   // Exception
-  ConnectionException, ServerException, UrlException, 
+  ConnectionException, ServerException, ServerError, UrlException,
 
 } from '@where-org/where-common';
-
