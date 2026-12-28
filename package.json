@@ -12,9 +12,17 @@
   "type": "module",
   "main": "index.js",
   "types": "index.d.ts",
+  "files": [
+    "lib/",
+    "index.js",
+    "index.d.ts"
+  ],
   "browser": {
     "./lib/server/user-agent.js": "./lib/server/user-agent-browser.js",
     "./lib/socket/websocket.js": "./lib/socket/websocket-browser.js"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "keywords": [
     "where-client",

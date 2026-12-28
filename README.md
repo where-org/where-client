@@ -1,5 +1,27 @@
-# where-client
-Client for where-server / where-socket
+<p align="center">
+  <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="520">
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@where-org/where-client"><img src="https://img.shields.io/npm/v/@where-org/where-client?labelColor=222&color=fff" alt="npm"></a>
+  <a href="https://www.npmjs.com/package/@where-org/where-client"><img src="https://img.shields.io/npm/types/@where-org/where-client?labelColor=222&color=fff" alt="TypeScript"></a>
+  <a href="https://www.npmjs.com/package/@where-org/where-client"><img src="https://img.shields.io/node/v/@where-org/where-client?labelColor=222&color=fff" alt="Node.js"></a>
+  <a href="https://github.com/where-org/where-client/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@where-org/where-client?labelColor=222&color=fff" alt="License"></a>
+</p>
+
+<p align="center">
+  EN | <a href="https://github.com/where-org/where-client/blob/main/README.ja.md">JA</a>
+</p>
+
+<hr>
+
+<p align="center">
+  <b>where-client</b> <i>Client for where-server / where-socket</i>
+</p>
+
+where-client is the JavaScript client for where-server (REST API) and where-socket (WebSocket).
+It builds the where URL and condition query from plain objects, sends an API key or access token,
+and turns error responses into exceptions. It runs in Node.js and in the browser.
 
 ## Installation
 ```
