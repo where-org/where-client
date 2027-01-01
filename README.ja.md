@@ -1,5 +1,13 @@
+<p align="right">
+  <a href="https://github.com/where-org/where-client/blob/main/README.md">EN</a> | JA
+</p>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="640">
+</p>
+
+<p align="center">
+  <i>Client for where-server / where-socket</i>
 </p>
 
 <p align="center">
@@ -9,15 +17,7 @@
   <a href="https://github.com/where-org/where-client/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@where-org/where-client?labelColor=222&color=fff" alt="License"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/where-org/where-client/blob/main/README.md">EN</a> | JA
-</p>
-
 <hr>
-
-<p align="center">
-  <b>where-client</b> <i>Client for where-server / where-socket</i>
-</p>
 
 where-client は、where-serverとwhere-socketのJavaScript（TypeScript）クライアントです。
 Node.js、ブラウザで動作します。
@@ -133,3 +133,4 @@ try {
 - `where.ServerException`: where-server がリクエストを断った（400、401、403、404、405 など）
 - `where.ServerError`: where-server のそれ以外のエラーの応答（500 など）
 - `where.ConnectionException`: where-server・where-socket に届かなかった
+- `where.ClientException`: 引数の間違いで、リクエストを送らなかった（条件の知らないキー、データなし など）

@@ -9,6 +9,6 @@ export {
   DataObject, DataArrayBase, DataArray,
 
   // Exception
-  ConnectionException, ServerException, ServerError, UrlException,
+  ClientException, ConnectionException, ServerException, ServerError, UrlException,
 
 } from '@where-org/where-common';

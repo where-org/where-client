@@ -31,7 +31,7 @@
   ],
   "dependencies": {
     "@types/websocket": "^1.0.10",
-    "@where-org/where-common": "^2.0.4",
+    "@where-org/where-common": "^2.1.0",
     "axios": "^1.13.5",
     "websocket": "^1.0.35"
   },

@@ -1,5 +1,13 @@
+<p align="right">
+  EN | <a href="https://github.com/where-org/where-client/blob/main/README.ja.md">JA</a>
+</p>
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/where-org/where-client/main/.github/assets/where-client-logo.svg" alt="where-client" width="640">
+</p>
+
+<p align="center">
+  <i>Client for where-server / where-socket</i>
 </p>
 
 <p align="center">
@@ -9,15 +17,7 @@
   <a href="https://github.com/where-org/where-client/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@where-org/where-client?labelColor=222&color=fff" alt="License"></a>
 </p>
 
-<p align="center">
-  EN | <a href="https://github.com/where-org/where-client/blob/main/README.ja.md">JA</a>
-</p>
-
 <hr>
-
-<p align="center">
-  <b>where-client</b> <i>Client for where-server / where-socket</i>
-</p>
 
 where-client is the JavaScript (TypeScript) client for where-server and where-socket.
 It runs in Node.js and in the browser.
@@ -133,3 +133,4 @@ try {
 - `where.ServerException`: where-server rejected the request (400, 401, 403, 404, 405 ...)
 - `where.ServerError`: any other error response from where-server (500 ...)
 - `where.ConnectionException`: where-server / where-socket could not be reached
+- `where.ClientException`: the request was not sent because of invalid arguments (unknown condition key, no data ...)
