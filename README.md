@@ -17,7 +17,6 @@
   <a href="https://github.com/where-org/where-client/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@where-org/where-client?labelColor=222&color=fff" alt="License"></a>
 </p>
 
-<hr>
 
 where-client is the JavaScript (TypeScript) client for where-server and where-socket.
 It runs in Node.js and in the browser.

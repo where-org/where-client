@@ -17,7 +17,6 @@
   <a href="https://github.com/where-org/where-client/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@where-org/where-client?labelColor=222&color=fff" alt="License"></a>
 </p>
 
-<hr>
 
 where-client は、where-serverとwhere-socketのJavaScript（TypeScript）クライアントです。
 Node.js、ブラウザで動作します。
