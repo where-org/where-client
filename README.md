@@ -90,17 +90,34 @@ await ws.send({ message: 'hello' }, { where: { group: 'room1' } });
 ws.close();
 ```
 
-Events between the clients of a group.
+`createEmitter` is a more casual way to use where-socket. It exchanges events with the clients of the same group, like the EventEmitter of Node.js.
 ```js
 import * as where from '@where-org/where-client';
 
 const se = await where.socket.createEmitter({
-  url: 'ws://localhost:5580/where/example/room1/Yamada',
+  url: 'ws://localhost:5580/where/example', group: 'room1', user: 'Yamada',
 });
 
-se.on('greet', (name) => console.log(`hello, ${name}`));
-await se.emit('greet', 'Yamada');
+se.on('chat', (user, message) => console.log(`${user}: ${message}`));
+se.once('start', () => console.log('start'));
+
+await se.emit('chat', 'Yamada', 'hello'); // to the other clients of room1
+
+se.close();
 ```
+
+| Function | Description |
+|---|---|
+| `on(event, cb)` | Calls `cb` every time the event arrives |
+| `once(event, cb)` | Calls `cb` only once |
+| `off(event, cb)` | Removes `cb` |
+| `emit(event, ...args)` | Sends the event to the same group |
+| `state()` | State of the connection (`readyState` of WebSocket) |
+| `close()` | Disconnects |
+
+- The server needs an app module that relays messages, such as [where-socket-app-general](https://github.com/where-org/where-socket-app-general).
+- The sender does not receive its own events. Set `loopback` of where-socket-app-general to `true` to receive them.
+- The arguments are sent as JSON.
 
 ### Either
 `createClient` returns a where-server client for `http(s)://` and a where-socket client for `ws(s)://`.

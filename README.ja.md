@@ -90,17 +90,34 @@ await ws.send({ message: 'hello' }, { where: { group: 'room1' } });
 ws.close();
 ```
 
-同じ group のクライアントの間でイベントを送り合います。
+`createEmitter` は、where-socket をもっと気軽に使うための関数です。同じ group のクライアントと、Node.js の EventEmitter のようにイベントを送り合います。
 ```js
 import * as where from '@where-org/where-client';
 
 const se = await where.socket.createEmitter({
-  url: 'ws://localhost:5580/where/example/room1/Yamada',
+  url: 'ws://localhost:5580/where/example', group: 'room1', user: 'Yamada',
 });
 
-se.on('greet', (name) => console.log(`hello, ${name}`));
-await se.emit('greet', 'Yamada');
+se.on('chat', (user, message) => console.log(`${user}: ${message}`));
+se.once('start', () => console.log('start'));
+
+await se.emit('chat', 'Yamada', 'hello'); // room1 のほかのクライアントに届く
+
+se.close();
 ```
+
+| 関数 | 説明 |
+|---|---|
+| `on(event, cb)` | イベントが届くたびに `cb` を呼ぶ |
+| `once(event, cb)` | 1 回だけ `cb` を呼ぶ |
+| `off(event, cb)` | 足した `cb` を外す |
+| `emit(event, ...args)` | 同じ group にイベントを送る |
+| `state()` | 接続の状態（WebSocket の `readyState`） |
+| `close()` | 切断する |
+
+- サーバーには、[where-socket-app-general](https://github.com/where-org/where-socket-app-general) のような、メッセージを中継する app モジュールが必要です。
+- 送った本人には届きません。where-socket-app-general の `loopback` を `true` にすると届きます。
+- 引数は JSON で送られます。
 
 ### どちらでも
 `createClient` は、`http(s)://` なら where-server のクライアントを、`ws(s)://` なら where-socket のクライアントを返します。
